@@ -1,0 +1,42 @@
+{
+	"type": "config",
+	"id": "conf.service.filebrowserext",
+	"title": "File Browser (Extended)",
+	"queryinfo": {
+		"xpath": ".//services/filebrowserext",
+		"iterable": false
+	},
+	"properties": {
+		"enable": {
+			"type": "boolean",
+			"default": false
+		},
+		"externalurl": {
+			"type": "string",
+			"oneOf": [
+				{
+					"type": "string",
+					"maxLength": 2048,
+					"pattern": "^https?://[^\\s]+$"
+				},
+				{
+					"type": "string",
+					"maxLength": 0
+				}
+			],
+			"default": ""
+		},
+		"preserve_hostport": {
+			"type": "boolean",
+			"default": true
+		},
+		"force_https_proto": {
+			"type": "boolean",
+			"default": true
+		},
+		"extra_yaml": {
+			"type": "string",
+			"default": ""
+		}
+	}
+}

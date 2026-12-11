@@ -1,0 +1,3 @@
+usr/share/openmediavault/* usr/share/openmediavault/
+srv/* srv/
+srv/salt/omv/deploy/filebrowserext/files/filebrowserext_apply.py usr/lib/openmediavault-filebrowser-ext/

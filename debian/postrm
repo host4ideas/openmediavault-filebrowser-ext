@@ -1,0 +1,46 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-only
+#
+# This file is part of openmediavault-filebrowser-ext.
+
+set -e
+
+. /etc/default/openmediavault
+. /usr/share/openmediavault/scripts/helper-functions
+
+case "$1" in
+	remove)
+		# The Workbench files of this package are gone now.
+		dpkg-trigger update-workbench || :
+
+		# Let the official module regenerate its files on the next Apply.
+		# Do not run Salt from a maintainer script: it could restart the
+		# File Browser service unexpectedly during package removal.
+		omv_module_set_dirty filebrowser || :
+		;;
+
+	purge)
+		dpkg-trigger update-workbench || :
+		omv_module_set_dirty filebrowser || :
+
+		# Remove the configuration data. The data model has already been
+		# removed at this stage, so use the low-level helper instead of
+		# omv-confdbadm.
+		echo "Cleaning up configuration database ..."
+		omv_config_delete "/config/services/filebrowserext" || :
+
+		# Runtime state is recreated by the Salt state when needed.
+		rm -rf /run/openmediavault-filebrowser-ext
+		rm -f /var/lib/openmediavault/filebrowserext_tasks.json
+		;;
+
+	upgrade|failed-upgrade|abort-install|abort-upgrade|disappear)
+		;;
+
+	*)
+		echo "postrm called with unknown argument '$1'" >&2
+		exit 1
+		;;
+esac
+
+exit 0

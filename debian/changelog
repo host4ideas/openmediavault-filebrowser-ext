@@ -1,0 +1,16 @@
+openmediavault-filebrowser-ext (1.0.0) stable; urgency=medium
+
+  * Initial release.
+  * Add a Workbench settings page below Services > File Browser.
+  * Enforce http.port, http.baseURL and http.externalUrl in the FileBrowser
+    Quantum config.yaml after the official openmediavault-filebrowser state.
+  * Patch the public and private Caddy reverse_proxy blocks with Host,
+    X-Forwarded-Host, X-Forwarded-For and X-Forwarded-Proto headers.
+  * Support optional extra YAML merged into config.yaml.
+  * Reapply the overlay automatically after the official File Browser
+    settings are deployed by using the OMV module dirty/deploy dependency
+    system.
+  * Restart filebrowser-app and filebrowser-proxy only when their files
+    actually changed.
+
+ -- Felix <felix@homeomvnas.local>  Fri, 11 Dec 2026 12:00:00 +0100

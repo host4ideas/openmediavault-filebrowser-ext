@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="bannerTitle bannerDesc">
+  <title id="bannerTitle">openmediavault-filebrowser-ext</title>
+  <desc id="bannerDesc">A companion plugin that keeps external URLs and reverse-proxy headers in place after OpenMediaVault Salt deployments.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07101d"/>
+      <stop offset="0.55" stop-color="#0a1b2b"/>
+      <stop offset="1" stop-color="#102c40"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f59e0b"/>
+      <stop offset="1" stop-color="#fbbf24"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#f59e0b" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#7dd3fc" stroke-opacity="0.055" stroke-width="1"/>
+    </pattern>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="10" stdDeviation="18" flood-color="#000" flood-opacity="0.32"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="320" fill="url(#bg)"/>
+  <rect width="1200" height="320" fill="url(#grid)"/>
+  <circle cx="930" cy="70" r="280" fill="url(#glowB)"/>
+  <circle cx="520" cy="290" r="260" fill="url(#glowA)"/>
+  <rect x="0" y="0" width="6" height="320" fill="url(#accent)"/>
+
+  <g font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+    <g transform="translate(64 48)">
+      <rect x="0" y="0" width="356" height="30" rx="15" fill="#0b2233" stroke="#1d4258"/>
+      <circle cx="17" cy="15" r="4" fill="#34d399"/>
+      <text x="30" y="20" fill="#9fd7e8" font-size="11" font-weight="700" letter-spacing="1.7">OPENMEDIAVAULT 8 · COMPANION PLUGIN</text>
+    </g>
+
+    <text x="64" y="148" fill="#f8fafc" font-size="62" font-weight="800" letter-spacing="-2">FileBrowser <tspan fill="url(#accent)">Ext</tspan></text>
+    <text x="66" y="193" fill="#c8d5e3" font-size="23" font-weight="500">External URLs and proxy headers</text>
+    <text x="66" y="224" fill="#94a3b8" font-size="23" font-weight="400">that survive every Salt deployment.</text>
+
+    <g transform="translate(66 250)">
+      <rect x="0" y="0" width="430" height="38" rx="10" fill="#06111c" stroke="#1d4258"/>
+      <rect x="10" y="8" width="22" height="22" rx="6" fill="#0f2a3d" stroke="#28546b"/>
+      <path d="M16 14h7l2 3h5v8h-14z" fill="none" stroke="#67e8f9" stroke-width="1.6" stroke-linejoin="round"/>
+      <text x="42" y="24" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="15">https://homeomvnas:3670</text>
+    </g>
+
+    <text x="66" y="306" fill="#64748b" font-size="12" font-weight="600" letter-spacing="1.2">OMV · CADDY · PODMAN · FILEBROWSER QUANTUM</text>
+  </g>
+
+  <g transform="translate(850 44)" filter="url(#softShadow)">
+    <rect x="0" y="0" width="286" height="232" rx="22" fill="#0a1a28" stroke="#21465c" stroke-width="1.5"/>
+    <path d="M0 22A22 22 0 0 1 22 0H264A22 22 0 0 1 286 22V44H0Z" fill="#102b3e"/>
+    <circle cx="22" cy="22" r="4.2" fill="#ef4444"/>
+    <circle cx="38" cy="22" r="4.2" fill="#f59e0b"/>
+    <circle cx="54" cy="22" r="4.2" fill="#34d399"/>
+    <text x="286" y="27" text-anchor="end" fill="#6f8da3" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11">workbench</text>
+
+    <rect x="18" y="62" width="250" height="146" rx="12" fill="#06111c" stroke="#1a3a4e"/>
+    <g transform="translate(34 78)">
+      <rect x="0" y="0" width="34" height="34" rx="9" fill="#0f2a3d" stroke="#28546b"/>
+      <path d="M8 11h8l2 3h8v11H8z" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-linejoin="round"/>
+      <text x="48" y="13" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">config.yaml</text>
+      <text x="48" y="30" fill="#5f8196" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10">http → externalUrl</text>
+      <rect x="0" y="48" width="218" height="1" fill="#173347"/>
+      <text x="0" y="70" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10">header_up Host</text>
+      <text x="0" y="86" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10">{http.request.hostport}</text>
+      <rect x="0" y="100" width="150" height="26" rx="13" fill="#0c2a24" stroke="#1f6f5c"/>
+      <circle cx="13" cy="113" r="3" fill="#34d399"/>
+      <text x="24" y="117" fill="#86efac" font-size="10" font-weight="700" letter-spacing="0.8">SURVIVES SALT</text>
+    </g>
+    <path d="M252 186l10 10 18-20" fill="none" stroke="#34d399" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

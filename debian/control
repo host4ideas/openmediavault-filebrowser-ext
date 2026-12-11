@@ -1,0 +1,18 @@
+Source: openmediavault-filebrowser-ext
+Section: net
+Priority: optional
+Maintainer: Felix <felix@homeomvnas.local>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+Homepage: https://github.com/host4ideas/openmediavault-filebrowser-ext
+Rules-Requires-Root: no
+XB-Plugin-Section: utilities
+
+Package: openmediavault-filebrowser-ext
+Architecture: all
+Depends: openmediavault (>= 8.8.2), openmediavault-filebrowser (>= 8.0.10), python3, python3-yaml, php-yaml
+Priority: optional
+Description: openmediavault File Browser extension plugin
+ Companion plugin for openmediavault-filebrowser that preserves a custom
+ external URL and reverse-proxy headers after the official Salt state
+ regenerates the FileBrowser Quantum configuration.

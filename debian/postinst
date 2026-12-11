@@ -1,0 +1,35 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-only
+#
+# This file is part of openmediavault-filebrowser-ext.
+
+set -e
+
+. /etc/default/openmediavault
+. /usr/share/openmediavault/scripts/helper-functions
+
+case "$1" in
+	configure)
+		# Rebuild the Workbench component/navigation/route registry.
+		dpkg-trigger update-workbench
+
+		# Create the configuration object and its defaults. The create.d
+		# script is idempotent and is also used for the initial creation.
+		echo "Updating configuration database ..."
+		omv-confdbadm create "conf.service.filebrowserext"
+
+		# Show the yellow pending-changes banner. The actual Salt state is
+		# executed when the administrator clicks Apply in the Workbench.
+		omv_module_set_dirty filebrowserext
+		;;
+
+	abort-upgrade|abort-remove|abort-deconfigure)
+		;;
+
+	*)
+		echo "postinst called with unknown argument '$1'" >&2
+		exit 1
+		;;
+esac
+
+exit 0

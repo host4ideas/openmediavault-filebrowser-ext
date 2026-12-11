@@ -1,0 +1,73 @@
+version: "1.0"
+type: component
+data:
+  name: omv-services-filebrowserext-form-page
+  type: formPage
+  config:
+    request:
+      service: FileBrowserExt
+      get:
+        method: getSettings
+      post:
+        method: setSettings
+    hints:
+      - type: info
+        text: _("This plugin reapplies the external URL and reverse-proxy headers <em>after</em> the official File Browser Salt state. Saving settings requires <em>Apply</em> and restarts the File Browser containers only when their files changed.")
+        dismissible: true
+        stateId: 5f0c2d9e-7a1b-4c8d-9e2f-6a3b1c4d5e6f
+    fields:
+      - type: checkbox
+        name: enable
+        label: _("Enable override")
+        hint: _("When enabled, the external URL and proxy headers are enforced after every official File Browser deployment.")
+        value: false
+      - type: textInput
+        name: externalurl
+        label: _("External URL")
+        hint: _("Public URL including scheme, host and optional port, e.g. <kbd>https://homeomvnas:3670</kbd>. A trailing slash is removed.")
+        value: ""
+        validators:
+          requiredIf:
+            operator: truthy
+            arg0:
+              prop: enable
+          pattern:
+            pattern: '^https?://[^\s]+$'
+            errorData: _("Enter a valid http:// or https:// URL with an optional port.")
+      - type: checkbox
+        name: preserve_hostport
+        label: _("Preserve host and port")
+        hint: _("Forward the client Host header, including the port, as Host and X-Forwarded-Host.")
+        value: true
+      - type: checkbox
+        name: force_https_proto
+        label: _("Force HTTPS forwarded proto")
+        hint: _("Send the value https in X-Forwarded-Proto to File Browser even if Caddy sees plain HTTP.")
+        value: true
+      - type: textarea
+        name: extra_yaml
+        label: _("Extra config.yaml YAML")
+        hint: _("Optional top-level YAML mapping merged into <kbd>/var/lib/filebrowser/config.yaml</kbd>. The keys <kbd>http.port</kbd>, <kbd>http.baseURL</kbd> and <kbd>http.externalUrl</kbd> are always enforced by this plugin.")
+        value: ""
+        monospace: true
+        rows: 12
+    buttons:
+      - text: _("Open UI")
+        enabledConstraint:
+          operator: and
+          arg0:
+            operator: truthy
+            arg0:
+              prop: enable
+          arg1:
+            operator: truthy
+            arg0:
+              prop: externalurl
+        execute:
+          type: url
+          url: "/externalRedirect/{{ externalurl | encodeuricomponent }}"
+      - template: cancel
+        execute:
+          type: url
+          url: "/services"
+      - template: submit

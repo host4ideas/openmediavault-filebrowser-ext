@@ -1,0 +1,8 @@
+version: "1.0"
+type: route
+data:
+  url: "/services/filebrowserext"
+  title: _("File Browser (Extended)")
+  editing: true
+  notificationTitle: _("Updated File Browser (Extended) settings.")
+  component: omv-services-filebrowserext-form-page

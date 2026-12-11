@@ -1,0 +1,41 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Unit tests and asset validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install test dependencies
+        run: python -m pip install --upgrade pip pyyaml
+
+      - name: Run helper unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Validate JSON, YAML, SVG and required files
+        run: python tests/validate_assets.py
+
+      - name: Check shell syntax
+        run: |
+          for script in \
+            debian/postinst \
+            debian/postrm \
+            build.sh \
+            usr/share/openmediavault/confdb/create.d/conf.service.filebrowserext.sh
+          do
+            sh -n "$script"
+          done

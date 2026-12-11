@@ -1,0 +1,10 @@
+version: "1.0"
+type: navigation-item
+data:
+  path: "services.filebrowserext"
+  text: _("File Browser (Extended)")
+  icon: "mdi:floppy"
+  url: "/services/filebrowserext"
+  permissions:
+    role:
+      - admin

@@ -1,0 +1,31 @@
+[{
+	"type": "rpc",
+	"id": "rpc.filebrowserext.setsettings",
+	"params": {
+		"type": "object",
+		"properties": {
+			"enable": {
+				"type": "boolean",
+				"required": true
+			},
+			"externalurl": {
+				"type": "string",
+				"maxLength": 2048,
+				"pattern": "^(https?://[^\\s]+)?$",
+				"required": true
+			},
+			"preserve_hostport": {
+				"type": "boolean",
+				"required": true
+			},
+			"force_https_proto": {
+				"type": "boolean",
+				"required": true
+			},
+			"extra_yaml": {
+				"type": "string",
+				"required": true
+			}
+		}
+	}
+}]

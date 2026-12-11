@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+debian/.debhelper/
+debian/files
+debian/debhelper-build-stamp
+debian/*.substvars
+debian/tmp/
+../openmediavault-filebrowser-ext_*.deb
+../openmediavault-filebrowser-ext_*.buildinfo
+../openmediavault-filebrowser-ext_*.changes

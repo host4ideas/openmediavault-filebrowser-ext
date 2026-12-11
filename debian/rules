@@ -1,0 +1,14 @@
+#!/usr/bin/make -f
+# SPDX-License-Identifier: GPL-3.0-only
+
+%:
+	dh $@
+
+# The create.d script is executed directly by omv-confdbadm and therefore
+# must be executable even if the source tree was copied from a file system
+# that does not preserve Unix modes.
+override_dh_fixperms:
+	dh_fixperms
+	chmod 0755 \
+		debian/openmediavault-filebrowser-ext/usr/share/openmediavault/confdb/create.d/conf.service.filebrowserext.sh \
+		debian/openmediavault-filebrowser-ext/usr/lib/openmediavault-filebrowser-ext/filebrowserext_apply.py
