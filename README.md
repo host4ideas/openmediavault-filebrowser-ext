@@ -26,7 +26,7 @@
   <a href="#the-problem">Problem</a> ·
   <a href="#the-fix">Fix</a> ·
   <a href="#how-it-works">How it works</a> ·
-  <a href="#quick-start">Quick start</a> ·
+  <a href="#install">Install</a> ·
   <a href="#configuration">Configuration</a> ·
   <a href="#troubleshooting">Troubleshooting</a>
 </p>
@@ -143,51 +143,43 @@ Four details make it reliable:
 > will not call the extension state by itself. Follow it with
 > `omv-salt deploy run filebrowserext`.
 
-## Quick start
+## Install
 
 The latest `.deb` and its `.sha256` checksum are attached to the
 [latest GitHub release](https://github.com/host4ideas/openmediavault-filebrowser-ext/releases/latest).
-Build from source only if you need to modify the package.
 
-### 1. Build
+### 1. Download the release
 
 On the OMV host:
 
 ```sh
-git clone https://github.com/host4ideas/openmediavault-filebrowser-ext.git
-cd openmediavault-filebrowser-ext
+VERSION=1.0.0
+cd /tmp
 
-sudo apt-get update
-sudo apt-get install -y build-essential debhelper devscripts python3-yaml
+curl -fLO "https://github.com/host4ideas/openmediavault-filebrowser-ext/releases/download/v${VERSION}/openmediavault-filebrowser-ext_${VERSION}_all.deb"
+curl -fLO "https://github.com/host4ideas/openmediavault-filebrowser-ext/releases/download/v${VERSION}/openmediavault-filebrowser-ext_${VERSION}_all.deb.sha256"
 
-sh ./build.sh
+sha256sum -c "openmediavault-filebrowser-ext_${VERSION}_all.deb.sha256"
 ```
 
-The package is written to the parent directory:
-
-```text
-../openmediavault-filebrowser-ext_1.0.0_all.deb
-```
-
-`build.sh` fixes executable bits that can be lost when copying from Windows and
-then runs `dpkg-buildpackage -us -uc`.
-
-### 2. Install
+### 2. Install the package
 
 ```sh
-sudo dpkg -i ../openmediavault-filebrowser-ext_1.0.0_all.deb
+sudo dpkg -i "/tmp/openmediavault-filebrowser-ext_1.0.0_all.deb"
 sudo apt-get -f install
 ```
 
-The package triggers `restart-engined` and `update-workbench`. To force a
-refresh manually:
+### 3. Refresh Workbench
 
 ```sh
 sudo omv-mkworkbench all
 sudo systemctl restart openmediavault-engined
 ```
 
-### 3. Configure
+The package also triggers `restart-engined` and `update-workbench`, but the
+explicit refresh above is the reliable path after a manual `dpkg` install.
+
+### 4. Configure
 
 1. Open **Services > File Browser (Extended)**.
 2. Enable **Enable override**.
@@ -196,7 +188,7 @@ sudo systemctl restart openmediavault-engined
 5. Save.
 6. Click **Apply** in the yellow pending-changes banner.
 
-### 4. Verify
+### 5. Verify
 
 ```sh
 grep -n externalUrl /var/lib/filebrowser/config.yaml
@@ -206,6 +198,25 @@ systemctl status filebrowser-app.service filebrowser-proxy.service
 
 Then generate a new share link. It should use your external URL, including the
 custom port and HTTPS.
+
+## Build from source
+
+Only needed if you want to modify the plugin:
+
+```sh
+git clone https://github.com/host4ideas/openmediavault-filebrowser-ext.git
+cd openmediavault-filebrowser-ext
+
+sudo apt-get update
+sudo apt-get install -y build-essential debhelper devscripts python3-yaml
+
+sh ./build.sh
+sudo dpkg -i ../openmediavault-filebrowser-ext_1.0.0_all.deb
+sudo apt-get -f install
+```
+
+`build.sh` fixes executable bits that can be lost when copying from Windows and
+then runs `dpkg-buildpackage -us -uc`.
 
 ## Configuration
 
