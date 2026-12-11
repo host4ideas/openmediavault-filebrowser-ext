@@ -17,6 +17,7 @@
   <a href="https://github.com/openmediavault/openmediavault/tree/master/deb/openmediavault-filebrowser"><img alt="File Browser 8.0.10+" src="https://img.shields.io/badge/FileBrowser-8.0.10%2B-14b8a6?style=flat-square"></a>
   <a href="https://www.debian.org/"><img alt="Debian package" src="https://img.shields.io/badge/Debian-package-a81d33?style=flat-square&logo=debian&logoColor=white"></a>
   <a href="LICENSE"><img alt="GPL-3.0-only" src="https://img.shields.io/badge/License-GPL--3.0--only-22c55e?style=flat-square"></a>
+  <a href="https://github.com/host4ideas/openmediavault-filebrowser-ext/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/host4ideas/openmediavault-filebrowser-ext?style=flat-square&color=14b8a6"></a>
   <a href="https://github.com/host4ideas/openmediavault-filebrowser-ext/actions/workflows/tests.yml"><img alt="Tests" src="https://github.com/host4ideas/openmediavault-filebrowser-ext/actions/workflows/tests.yml/badge.svg"></a>
   <a href="https://github.com/host4ideas/openmediavault-filebrowser-ext/pulls"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-ec4899?style=flat-square"></a>
 </p>
@@ -143,6 +144,10 @@ Four details make it reliable:
 > `omv-salt deploy run filebrowserext`.
 
 ## Quick start
+
+The latest `.deb` and its `.sha256` checksum are attached to the
+[latest GitHub release](https://github.com/host4ideas/openmediavault-filebrowser-ext/releases/latest).
+Build from source only if you need to modify the package.
 
 ### 1. Build
 

@@ -39,3 +39,32 @@ jobs:
           do
             sh -n "$script"
           done
+
+  package:
+    name: Build Debian package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential debhelper devscripts python3-yaml
+
+      - name: Build package
+        run: |
+          chmod +x debian/rules debian/postinst debian/postrm \
+            usr/share/openmediavault/confdb/create.d/conf.service.filebrowserext.sh \
+            srv/salt/omv/deploy/filebrowserext/files/filebrowserext_apply.py
+          dpkg-buildpackage -us -uc
+
+      - name: Collect package
+        run: |
+          mkdir -p dist
+          mv ../openmediavault-filebrowser-ext_*.deb dist/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: openmediavault-filebrowser-ext-deb
+          path: dist/*.deb
+          if-no-files-found: error
